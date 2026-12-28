@@ -60,6 +60,13 @@ dialog .btn{appearance:none;font:inherit;font-size:calc(var(--u)*1.2);color:var(
  #pic{height:calc(var(--u)*26)}#cap{min-height:calc(var(--u)*1.5)}#hint{bottom:calc(var(--u)*-1.2)}
 }
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+@media (max-width:600px) and (max-aspect-ratio:1/1){
+ h1{font-size:29px}.sub{font-size:15px}
+ .q{font-size:15px;min-height:46px;padding-right:8px}.note,#hint{font-size:12px}
+ #sheet{height:min(540px,max(62vh,480px));overflow-y:auto}#pic{height:min(22vh,190px)}
+ #cap{font-size:12px}#who{font-size:14px}#say{font-size:16px;line-height:1.35}#end{font-size:15px;padding:11px 18px}
+ dialog{width:calc(100vw - 24px);max-width:none;font-size:15px;padding:18px}dialog h2{font-size:21px}dialog .btn{font-size:16px;padding:12px 20px}
+}
 </style>
 </head>
 <body>
