@@ -25,7 +25,7 @@ stage.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:fig?fig.st.yaw:0};y
 stage.addEventListener("pointermove",e=>{if(drag)yaw=drag.y+(e.clientX-drag.x)/(rect?rect.width:600)*4.2;});
 ["pointerup","pointercancel"].forEach(t=>stage.addEventListener(t,()=>{drag=null;until=0;}));
 addEventListener("keydown",e=>{const d=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;if(!d||!fig)return;until=0;fig.push(d*1.7);});
-function target(){const b=stage.getBoundingClientRect(),r={left:b.left,top:b.top,width:b.width,height:b.height};if(body.classList.contains("on")){const s=$("#sheet"),p=innerHeight>=innerWidth;if(p)r.height=innerHeight-s.offsetHeight-r.top;else r.width=innerWidth-s.offsetWidth-r.left-innerWidth*.012;}else if(innerHeight<innerWidth)r.height-=innerHeight*.035;return r;}
+function target(){const cv=$("#cv"),vw=cv.clientWidth||innerWidth,vh=cv.clientHeight||innerHeight,b=stage.getBoundingClientRect(),r={left:b.left,top:b.top,width:b.width,height:b.height};if(body.classList.contains("on")){const s=$("#sheet"),p=vh>=vw;if(p)r.height=vh-s.offsetHeight-r.top;else r.width=vw-s.offsetWidth-r.left-vw*.012;}else if(vh<vw)r.height-=vh*.035;return r;}
 function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.05,(ms-last)/1000||.016);last=ms;const g=target(),k=1-Math.exp(-dt*3.2);if(!rect)rect=g;else for(const q in g)rect[q]+=(g[q]-rect[q])*k;
   const on=cur&&cur.who==="d"&&!audio.paused,f=(audio.currentTime+.04)*30;
   fig.frame(ms,{open:on?at(cur.open,f):0,round:on?at(cur.round,f):0,talk:on?1:0,shot:body.classList.contains("on")?1:0,yaw,held:!!drag||ms<until,rect,calm});

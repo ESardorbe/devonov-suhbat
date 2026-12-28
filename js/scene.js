@@ -150,7 +150,7 @@ boots:occl(vary(phys({color:'#1b1511',roughness:.50,clearcoat:.16,clearcoatRough
   const LID=.15;                                         // slightly heavy lids, as in the photograph
   const SH=[{y:-.15,h:18.2},{y:4.75,h:8.3}];               // full figure, waist-up while answering
   function frame(ms,inp){const t=ms/1000,dt=Math.min(.05,Math.max(.001,t-st.last));st.last=t;U.t.value=t;
-    const W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,1.5);if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){R.setPixelRatio(dpr);R.setSize(W,H,false);}
+    const W=canvas.clientWidth||innerWidth,H=canvas.clientHeight||innerHeight,dpr=Math.min(devicePixelRatio||1,1.5);if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){R.setPixelRatio(dpr);R.setSize(W,H,false);}
     st.open=lerp(st.open,inp.open,ease(dt,26));st.round=lerp(st.round,inp.round,ease(dt,15));st.talk=lerp(st.talk,inp.talk,ease(dt,3));st.shot=lerp(st.shot,inp.shot,ease(dt,1.9));
     morph[ix('open')]=st.open*.62;morph[ix('pucker')]=Math.max(0,st.round)*.75;morph[ix('wide')]=Math.max(0,-st.round)*.8;teeth.morphTargetInfluences[0]=tongue.morphTargetInfluences[0]=st.open*.62;
     if(t>st.blinkAt+.24)st.blinkAt=t+2+Math.random()*3.8;const b=(t-st.blinkAt)/.24;morph[ix('blink')]=LID+(b>0&&b<1?(1-LID)*Math.sin(b*Math.PI)**.6:0);hairMorph[0]=morph[ix('open')];hairMorph[1]=morph[ix('pucker')];hairMorph[2]=morph[ix('wide')];lashMorph[0]=morph[ix('blink')];morph[ix('brow')]=st.talk*(.5+.5*Math.sin(t*1.3))*1.2;
